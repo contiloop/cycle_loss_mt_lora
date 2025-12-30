@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for f in generations_1.json generations_5.json generations_7.json)",
+      "Bash(do echo \"=== $f - translation output_text ===\")",
+      "Bash(python3:*)",
+      "Bash(done)",
+      "Bash(for f in logs/generations_*.json)",
+      "Bash(do echo \"=== $f ===\")",
+      "Bash(for f in /Users/inertia/Desktop/CycleLLM/logs/generations_*.json)",
+      "Bash(do)",
+      "Bash(echo:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
