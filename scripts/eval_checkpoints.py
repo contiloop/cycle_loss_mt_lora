@@ -268,9 +268,13 @@ def main():
 
     # Print summary
     print("\n📊 Summary:")
-    print("-" * 40)
+    print("-" * 50)
+    print(f"  {'iter':<6} | {'ko->en':<8} | {'en->ko':<8} | {'avg':<8}")
+    print("-" * 50)
     for r in all_results['checkpoints']:
-        print(f"  iter_{r['iteration']}: {r['avg_score']:.4f}")
+        ko_en = r['ko->en'].get('avg_score', 0)
+        en_ko = r['en->ko'].get('avg_score', 0)
+        print(f"  iter_{r['iteration']:<2} | {ko_en:.4f}   | {en_ko:.4f}   | {r['avg_score']:.4f}")
 
 
 if __name__ == "__main__":

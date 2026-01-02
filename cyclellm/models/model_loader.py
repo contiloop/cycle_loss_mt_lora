@@ -3,6 +3,7 @@ Model loading utilities
 """
 
 import os
+import torch
 
 from unsloth import FastLanguageModel, get_chat_template
 
@@ -58,8 +59,10 @@ def load_model(config):
         dtype=None,
         load_in_4bit=True,
         token=token,
+        device_map = "cuda:0" # "auto" 대신 0번 GPU를 직접 지칭
     )
 
+    # Apply chat template if specified
     chat_template = getattr(config, "chat_template", None)
     if chat_template:
         tokenizer = get_chat_template(tokenizer, chat_template=str(chat_template))

@@ -56,3 +56,4 @@ Thumbs.db
 
 # Config overrides
 configs/custom_*.yaml
+problem/

@@ -81,8 +81,8 @@ def is_valid_explanation(text, expected_lang):
     if not text:
         return False, "empty"
 
-    if len(text.strip()) < 50:
-        return False, "too_short"
+    # if len(text.strip()) < 50:
+    #     return False, "too_short"
 
     # Check for RLHF refusal patterns
     if has_pattern(text, REFUSAL_PATTERNS):
@@ -150,57 +150,6 @@ def has_low_diversity(text, threshold=0.45):
     return unique_ratio < threshold
 
 
-def has_hallucination_keywords(input_text, output_text):
-    """
-    Check if output contains keywords not present in input (hallucination signal).
-
-    Args:
-        input_text: Source text
-        output_text: Translated text
-
-    Returns:
-        bool: True if hallucination detected
-    """
-    # Translation pairs: if any variant is in input, allow all variants in output
-    translation_groups = [
-        # Places
-        {"korea", "korean", "한국", "대한민국", "south korea"},
-        {"seoul", "서울"},
-        {"busan", "부산"},
-        # Food
-        {"kimchi", "김치"},
-        {"bibimbap", "비빔밥"},
-        {"bulgogi", "불고기"},
-        {"soju", "소주"},
-        {"jjajangmyeon", "짜장면"},
-        {"tteokbokki", "떡볶이"},
-        # Culture
-        {"hanbok", "한복"},
-        # Companies
-        {"samsung", "삼성"},
-        {"hyundai", "현대"},
-        {"kakao", "카카오"},
-        {"naver", "네이버"},
-    ]
-
-    input_lower = (input_text or "").lower()
-    output_lower = (output_text or "").lower()
-
-    for group in translation_groups:
-        # Check if any keyword from this group is in output
-        output_has = any(kw in output_lower for kw in group)
-        if not output_has:
-            continue
-
-        # If output has it, check if input has any variant
-        input_has = any(kw in input_lower for kw in group)
-        if not input_has:
-            # Output has keyword but input doesn't have any variant = hallucination
-            return True
-
-    return False
-
-
 def is_valid_translation(input_text, output_text, direction):
     """
     Validate translation output.
@@ -216,8 +165,8 @@ def is_valid_translation(input_text, output_text, direction):
     if not output_text:
         return False, "empty_output"
 
-    if len(output_text.strip()) < 10:
-        return False, "too_short"
+    # if len(output_text.strip()) < 10:
+    #     return False, "too_short"
 
     # Check for n-gram repetition (e.g., "번역은 번역을 번역...")
     if has_ngram_repetition(output_text, n=3, max_repeat=3):
@@ -227,12 +176,7 @@ def is_valid_translation(input_text, output_text, direction):
     if has_low_diversity(output_text):
         return False, "low_diversity"
 
-    # NOTE: Hallucination filter removed - translation quality issues
-    # should be fixed through finetuning, not filtering.
-    # We only filter: repetition, RLHF patterns, contamination
 
-    # Check for contamination patterns (prompt echo, meta-descriptions)
-    # Only check first 200 chars to catch prefix contamination
     if has_pattern(output_text[:200], CONTAMINATION_PATTERNS):
         return False, "contamination_pattern"
 

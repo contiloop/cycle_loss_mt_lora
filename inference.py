@@ -44,11 +44,12 @@ def load_trained_model(checkpoint_path, config=None):
         model_name=config.model_name,
         max_seq_length=config.max_seq_length,
         dtype=None,
+        device_map="auto",
         load_in_4bit=True,
         token=token,
     )
 
-    # Apply chat template
+    # Apply chat template if specified
     chat_template = getattr(config, "chat_template", None)
     if chat_template:
         tokenizer = get_chat_template(tokenizer, chat_template=str(chat_template))

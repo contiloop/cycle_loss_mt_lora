@@ -12,6 +12,13 @@ pandas>=2.0.0
 matplotlib>=3.7.0
 tqdm>=4.65.0
 
+# Harmony (gpt-oss chat format)
+openai-harmony
+
+# Flash Linear Attention (for Mamba, RWKV, etc.)
+flash-linear-attention @ git+https://github.com/fla-org/flash-linear-attention.git
+causal-conv1d>=1.2.0
+
 # Evaluation
 unbabel-comet>=2.0.0
 datasets>=2.14.0

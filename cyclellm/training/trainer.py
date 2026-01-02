@@ -81,14 +81,19 @@ def finetune_supervised(model, tokenizer, parallel_data, optimizer, config, logg
                 'len': len(input_ids),
             })
 
-        # Shuffle then sort by length for efficient batching
-        random.shuffle(encoded)
+        # Grouped Batching: 길이 정렬 후 배치 단위로 셔플
+        # 1. 길이순 정렬 (패딩 최소화)
         encoded.sort(key=lambda x: x['len'])
 
-        num_batches = (len(encoded) + train_batch_size - 1) // train_batch_size
+        # 2. 배치 단위로 그룹화
+        batches = []
+        for i in range(0, len(encoded), train_batch_size):
+            batches.append(encoded[i : i + train_batch_size])
 
-        for b in tqdm(range(num_batches), desc=f"Epoch {epoch + 1}"):
-            batch = encoded[b * train_batch_size : (b + 1) * train_batch_size]
+        # 3. 배치 순서 셔플 (학습 순서 무작위화)
+        random.shuffle(batches)
+
+        for batch in tqdm(batches, desc=f"Epoch {epoch + 1}"):
             if not batch:
                 continue
 

@@ -56,7 +56,7 @@ def collect_parallel_data(model, tokenizer, num_samples, temperature, config, it
             stage_idx = len(stage_temps) - 1
         return float(stage_temps[stage_idx])
 
-    topics_per_iter = int(getattr(config, 'topics_per_iteration', 2))
+    topics_per_iter = int(getattr(config, 'topics_per_iteration', 5))
 
     topics_pool_en = TOPICS['en']
     topics_pool_ko = TOPICS['ko']
@@ -81,7 +81,7 @@ def collect_parallel_data(model, tokenizer, num_samples, temperature, config, it
     def _should_log_pair(direction):
         if logger is None:
             return False
-        max_pairs = getattr(config, 'generation_log_max_pairs_per_iteration', 3)
+        max_pairs = getattr(config, 'generation_log_max_pairs_per_iteration', 5)
         if max_pairs is None:
             return True
         key = (logger.current_iteration, direction)

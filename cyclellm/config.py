@@ -3,8 +3,10 @@ Configuration class for CycleLLM training
 """
 
 # Model options:
-# unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit 
-# unsloth/Qwen2.5-7B-Instruct-bnb-4bit
+# unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit (chat_template = "llama-3")
+# unsloth/Llama-3.3-70B-Instruct-bnb-4bit (chat_template = "llama-3.1")
+# unsloth/Qwen2.5-7B-Instruct-bnb-4bit (chat_template = "qwen-2.5")
+# unsloth/gpt-oss-20b-unsloth-bnb-4bit (chat_template = None)
 
 
 class BaseConfig:
@@ -13,26 +15,29 @@ class BaseConfig:
     """
 
     # ==================== Model ====================
-    model_name = "unsloth/Meta-Llama-3.1-8B-Instruct-bnb-4bit"
-    chat_template = "llama-3.1"
+    model_name = "unsloth/Qwen3-Next-80B-A3B-Instruct-bnb-4bit"
+    chat_template = None  # gpt-oss has Harmony template built-in
     model_family = None
-    max_seq_length = 1024
+    max_seq_length = 512
 
     # ==================== LoRA ====================
     lora_r = 16
     lora_alpha = 16
     lora_dropout = 0
-    lora_target_modules = None
+    lora_target_modules = [
+        "q_proj", "k_proj", "v_proj", "o_proj",
+        "gate_proj", "up_proj", "down_proj",
+    ]
 
     # ==================== Training ====================
-    num_iterations = 10
-    samples_per_iteration = 48  # each direction
-    epochs_per_iteration = 3
-    train_batch_size = 1
-    gradient_accumulation_steps = 16
+    num_iterations = 20
+    samples_per_iteration = 128  # each direction
+    epochs_per_iteration = 2
+    train_batch_size = 4
+    gradient_accumulation_steps = 4
 
     # ==================== Topics ====================
-    topics_per_iteration = 5
+    topics_per_iteration = 10
 
     # ==================== Learning ====================
     learning_rate = 2e-5
@@ -44,9 +49,9 @@ class BaseConfig:
     eval_temperature = 0.2
 
     # ==================== Generation ====================
-    max_new_tokens_explanation = 256
-    max_new_tokens_translation = 1024
-    generation_batch_size = 16
+    max_new_tokens_explanation = 512
+    max_new_tokens_translation = 512
+    generation_batch_size = 128
     generation_log_max_pairs_per_iteration = None
     generation_log_config_snapshot_mode = 'once'
     generation_temp_stages = [0.2, 0.2, 0.1, 0.1]
@@ -83,26 +88,40 @@ class BaseConfig:
     ]
 
     def __repr__(self):
-        attrs = {}
-        for cls in reversed(type(self).mro()):
-            for k, v in cls.__dict__.items():
-                if k.startswith('_') or callable(v):
-                    continue
-                attrs[k] = v
-
-        for k, v in getattr(self, "__dict__", {}).items():
-            if k.startswith('_') or callable(v):
-                continue
-            attrs[k] = v
-
-        return f"{type(self).__name__}({attrs})"
+        return f"{type(self).__name__}(model={self.model_name})"
 
 
 class ExpAConfig(BaseConfig):
+    """Default config (gpt-oss-20b)"""
     pass
 
 
+class Llama70BConfig(BaseConfig):
+    """
+    Llama 3.3 70B config - optimized for large model on high-VRAM GPU
+    Requires ~96GB+ VRAM
+    """
+    model_name = "unsloth/Llama-3.3-70B-Instruct-bnb-4bit"
+    chat_template = "llama-3.1"
+
+    # Training - larger batches for 70B
+    num_iterations = 20
+    samples_per_iteration = 128
+    epochs_per_iteration = 2
+    train_batch_size = 8
+    gradient_accumulation_steps = 4
+
+    # Topics
+    topics_per_iteration = 10
+
+    # Generation - larger batches possible with 70B
+    max_new_tokens_explanation = 512
+    max_new_tokens_translation = 512
+    generation_batch_size = 128
+
+
 class ExpBConfig(BaseConfig):
+    """Higher LoRA rank experiment"""
     lora_r = 32
     lora_alpha = 32
 
