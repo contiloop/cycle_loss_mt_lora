@@ -51,7 +51,7 @@ def evaluate_translation(model, tokenizer, config, logger):
         config,
         batch_size=batch_size,
         do_sample=True,   # inference.py와 동일하게 sampling 사용
-        top_p=0.9,        # 확률 분포 안정화
+        top_p=0.8,        # 확률 분포 안정화
     )
 
     for s, rec in zip(ko_inputs, ko_recs):
@@ -72,7 +72,7 @@ def evaluate_translation(model, tokenizer, config, logger):
         config,
         batch_size=batch_size,
         do_sample=True,   # inference.py와 동일하게 sampling 사용
-        top_p=0.9,        # 확률 분포 안정화
+        top_p=0.8,        # 확률 분포 안정화
     )
 
     for s, rec in zip(en_inputs, en_recs):

@@ -1,19 +1,22 @@
+# Core dependencies
 torch>=2.0.0
 torchvision>=0.24.0
 transformers>=4.35.0
 accelerate>=0.24.0
 peft>=0.6.0
 bitsandbytes>=0.41.0
-unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git
-xformers
 trl
 numpy>=1.24.0
-pandas>=2.0.0
 matplotlib>=3.7.0
 tqdm>=4.65.0
+protobuf>=3.19.6,<4.24  # tensorboard 호환성
 
 # Harmony (gpt-oss chat format)
 openai-harmony
+
+# Unsloth (training optimization)
+unsloth[colab-new] @ git+https://github.com/unslothai/unsloth.git
+xformers
 
 # Flash Linear Attention (for Mamba, RWKV, etc.)
 flash-linear-attention @ git+https://github.com/fla-org/flash-linear-attention.git
@@ -22,3 +25,6 @@ causal-conv1d>=1.2.0
 # Evaluation
 unbabel-comet>=2.0.0
 datasets>=2.14.0
+
+# Logging
+wandb

@@ -75,7 +75,7 @@ def translate_text(model, tokenizer, text, direction, temperature, config, instr
     if do_sample is None:
         do_sample = True
     if top_p is None:
-        top_p = 0.9
+        top_p = 0.8
 
     prompt = build_translation_prompt(text, direction, tokenizer, instruction=instruction, use_tags=use_tags)
 
@@ -127,7 +127,7 @@ def translate_text_batch(model, tokenizer, texts, direction, temperature, config
     if do_sample is None:
         do_sample = True
     if top_p is None:
-        top_p = 0.9
+        top_p = 0.8
 
     prompts = [build_translation_prompt(text, direction, tokenizer, instruction=instruction, use_tags=use_tags) for text in texts]
 

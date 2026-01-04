@@ -7,7 +7,7 @@ Configuration class for CycleLLM training
 # unsloth/Llama-3.3-70B-Instruct-bnb-4bit (chat_template = "llama-3.1")
 # unsloth/Qwen2.5-7B-Instruct-bnb-4bit (chat_template = "qwen-2.5")
 # unsloth/gpt-oss-20b-unsloth-bnb-4bit (chat_template = None)
-
+# unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF
 
 class BaseConfig:
     """
@@ -15,15 +15,14 @@ class BaseConfig:
     """
 
     # ==================== Model ====================
-    model_name = "unsloth/Qwen3-Next-80B-A3B-Instruct-bnb-4bit"
-    chat_template = None  # gpt-oss has Harmony template built-in
-    model_family = None
+    model_name = "unsloth/Mistral-Small-3.2-24B-Instruct-2506-unsloth-bnb-4bit"
+    chat_template = None  # None = 모델 내장 템플릿 사용
     max_seq_length = 512
 
     # ==================== LoRA ====================
     lora_r = 16
     lora_alpha = 16
-    lora_dropout = 0
+    lora_dropout = 0.05
     lora_target_modules = [
         "q_proj", "k_proj", "v_proj", "o_proj",
         "gate_proj", "up_proj", "down_proj",
@@ -32,7 +31,7 @@ class BaseConfig:
     # ==================== Training ====================
     num_iterations = 20
     samples_per_iteration = 128  # each direction
-    epochs_per_iteration = 2
+    epochs_per_iteration = 1
     train_batch_size = 4
     gradient_accumulation_steps = 4
 
@@ -42,11 +41,11 @@ class BaseConfig:
     # ==================== Learning ====================
     learning_rate = 2e-5
     weight_decay = 0.01
-    max_grad_norm = 1.0
+    max_grad_norm = 0.5
 
     # ==================== Temperature ====================
-    temp_schedule = {0: 0.2, 2: 0.2, 5: 0.1, 8: 0.1}
-    eval_temperature = 0.2
+    temp_schedule = {0: 0.7, 2: 0.7, 5: 0.7, 8: 0.7}
+    eval_temperature = 0.7
 
     # ==================== Generation ====================
     max_new_tokens_explanation = 512
@@ -54,7 +53,7 @@ class BaseConfig:
     generation_batch_size = 128
     generation_log_max_pairs_per_iteration = None
     generation_log_config_snapshot_mode = 'once'
-    generation_temp_stages = [0.2, 0.2, 0.1, 0.1]
+    generation_temp_stages = [0.7, 0.7, 0.7, 0.7]
 
     # ==================== Output format control ====================
     use_translation_tags = False
@@ -102,7 +101,7 @@ class Llama70BConfig(BaseConfig):
     Requires ~96GB+ VRAM
     """
     model_name = "unsloth/Llama-3.3-70B-Instruct-bnb-4bit"
-    chat_template = "llama-3.1"
+    chat_template = None
 
     # Training - larger batches for 70B
     num_iterations = 20

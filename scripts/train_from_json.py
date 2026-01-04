@@ -90,12 +90,18 @@ def main():
 
             start = datetime.now()
 
-            # Sample data for this iteration
-            samples_per_iter = config.samples_per_iteration * 2  # both directions
-            random.shuffle(all_data)
-            parallel_data = all_data[:samples_per_iter]
+            # Sample data for this iteration (균등하게 양방향에서 샘플링)
+            samples_per_dir = config.samples_per_iteration
+            en_ko_data = [d for d in all_data if d['direction'] == 'en->ko']
+            ko_en_data = [d for d in all_data if d['direction'] == 'ko->en']
+            random.shuffle(en_ko_data)
+            random.shuffle(ko_en_data)
+            parallel_data = en_ko_data[:samples_per_dir] + ko_en_data[:samples_per_dir]
+            random.shuffle(parallel_data)
 
-            print(f"📦 Using {len(parallel_data)} samples for this iteration")
+            en_ko_cnt = sum(1 for d in parallel_data if d['direction'] == 'en->ko')
+            ko_en_cnt = sum(1 for d in parallel_data if d['direction'] == 'ko->en')
+            print(f"📦 Using {len(parallel_data)} samples (en->ko: {en_ko_cnt}, ko->en: {ko_en_cnt})")
 
             # Phase 2: Supervised training
             losses = finetune_supervised(

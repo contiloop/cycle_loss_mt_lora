@@ -36,6 +36,7 @@ dependencies = [
     "matplotlib>=3.7.0",
     "tqdm>=4.65.0",
     "openai-harmony",
+    "protobuf>=3.19.6,<4.24",  # tensorboard 호환성
 ]
 
 [project.optional-dependencies]

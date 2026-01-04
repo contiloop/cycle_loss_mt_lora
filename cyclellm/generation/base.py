@@ -61,7 +61,7 @@ def batched_generate(
     temperature,
     pad_token_id,
     do_sample=True,
-    top_p=0.9,
+    top_p=0.8,
 ):
     """
     Generate text for multiple prompts in batch

@@ -8,6 +8,9 @@ import torch
 import warnings
 from datetime import datetime
 
+# A100 Tensor Core 최적화
+torch.set_float32_matmul_precision('high')
+
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 

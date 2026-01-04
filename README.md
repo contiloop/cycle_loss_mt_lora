@@ -60,23 +60,30 @@ CycleLLM/
 
 ```bash
 # Clone the repository
-git clone https://github.com/user/CycleLLM.git
-cd CycleLLM
+git clone https://github.com/contiloop/cycle_loss_mt_lora.git
+cd cycle_loss_mt_lora
 
-# Option 1: Install as package (recommended)
-pip install -e .
-
-# Option 2: With unsloth support
+# Option 1: Training only (recommended, fast)
 pip install -e ".[unsloth]"
+
+# Option 2: Full install - includes comet eval, wandb (slow due to unbabel-comet)
+pip install -e ".[all]"
 
 # Option 3: Quick install (dependencies only)
 pip install -r requirements.txt
 ```
 
-**Google Colab:**
+**Optional dependencies:**
+- `[unsloth]` - Unsloth + xformers for efficient training
+- `[eval]` - COMET evaluation metrics (unbabel-comet)
+- `[wandb]` - Weights & Biases logging
+- `[flash-attn]` - Flash Linear Attention for Mamba/RWKV models
+- `[all]` - Everything above
+
+**Google Colab / Lightning.ai:**
 ```python
-!git clone https://github.com/user/CycleLLM.git
-%cd CycleLLM
+!git clone https://github.com/contiloop/cycle_loss_mt_lora.git
+%cd cycle_loss_mt_lora
 !pip install -e ".[unsloth]"
 ```
 
@@ -100,19 +107,11 @@ python -m pip install -U pip
 #### Install CycleLLM
 
 ```bash
-pip install -e .
-```
-
-If you are using Unsloth (recommended for training speed / memory):
-
-```bash
+# Training only (recommended, fast)
 pip install -e ".[unsloth]"
-```
 
-Alternatively, install pinned dependencies:
-
-```bash
-pip install -r requirements.txt
+# Full install with evaluation tools (slow)
+pip install -e ".[all]"
 ```
 
 #### GPU / PyTorch note

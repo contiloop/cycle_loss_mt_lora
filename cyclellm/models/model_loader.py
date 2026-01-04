@@ -53,7 +53,7 @@ def load_model(config):
         token = os.environ.get(str(token_env))
 
     # Load base model
-    model, tokenizer = FastLanguageModel.from_pretrained(
+    model, tokenizer_or_processor = FastLanguageModel.from_pretrained(
         model_name=config.model_name,
         max_seq_length=config.max_seq_length,
         dtype=None,
@@ -62,10 +62,24 @@ def load_model(config):
         device_map = "cuda:0" # "auto" 대신 0번 GPU를 직접 지칭
     )
 
-    # Apply chat template if specified
+    # 멀티모달 모델의 경우 processor에서 tokenizer 추출
+    if hasattr(tokenizer_or_processor, "tokenizer"):
+        tokenizer = tokenizer_or_processor.tokenizer
+        print("Multimodal model detected, using processor.tokenizer")
+    else:
+        tokenizer = tokenizer_or_processor
+
+    # Apply chat template
     chat_template = getattr(config, "chat_template", None)
     if chat_template:
+        # 외부 설정으로 템플릿 강제 적용
         tokenizer = get_chat_template(tokenizer, chat_template=str(chat_template))
+        print(f"Chat template applied: {chat_template}")
+    elif getattr(tokenizer, "chat_template", None):
+        # tokenizer에 내장 템플릿이 있는 경우
+        print("Using model's built-in chat template")
+    else:
+        print("Warning: No chat template available")
 
     # Apply LoRA adapters
     print("Adding LoRA adapters...")
