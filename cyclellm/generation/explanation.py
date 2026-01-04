@@ -78,7 +78,7 @@ def generate_explanation(model, tokenizer, topic, language, temperature, config,
             max_new_tokens=config.max_new_tokens_explanation,
             temperature=temperature,
             do_sample=True,
-            top_p=0.9,
+            top_p=0.8,
             pad_token_id=tokenizer.pad_token_id,
         )
 
@@ -149,7 +149,7 @@ def generate_explanation_batch(model, tokenizer, topics, language, temperature, 
                 temperature=temperature,
                 pad_token_id=tokenizer.pad_token_id,
                 do_sample=True,
-                top_p=0.9,
+                top_p=0.8,
             )
         )
 

@@ -20,16 +20,14 @@ CycleLLM/
 │   ├── config.py                 # Configuration class
 │   ├── utils.py                  # Utility functions (seed, memory, device, temperature)
 │   │
-│   ├── logger/                    # Logging and visualization
-│   │   ├── training_logger.py    # Training logger with WandB support
-│   │   └── visualization.py      # Visualization utilities
-│   │
 │   ├── data/                      # Data management
 │   │   ├── topics.py             # Topic pools
-│   │   └── parallel_corpus.py    # Parallel data collection
+│   │   ├── parallel_corpus.py    # Parallel data collection
+│   │   └── quality_filter.py     # Data quality filtering
 │   │
 │   ├── models/                    # Model loading and configuration
-│   │   └── model_loader.py       # Model loading with LoRA
+│   │   ├── model_loader.py       # Model loading with LoRA
+│   │   └── lora_config.py        # LoRA configuration
 │   │
 │   ├── generation/                # Text generation
 │   │   ├── base.py               # Base generation utilities
@@ -41,13 +39,20 @@ CycleLLM/
 │   │   ├── trainer.py            # Training loop
 │   │   └── optimizer.py          # Optimizer configuration
 │   │
-│   └── evaluation/                # Evaluation
-│       ├── evaluator.py          # Translation evaluation
-│       └── metrics.py            # Quality metrics
+│   ├── evaluation/                # Evaluation
+│   │   ├── evaluator.py          # Translation evaluation
+│   │   └── metrics.py            # Quality metrics
+│   │
+│   └── logger/                    # Logging and visualization
+│       ├── training_logger.py    # Training logger with WandB support
+│       └── visualization.py      # Visualization utilities
 │
 ├── scripts/                       # Executable scripts
 │   ├── train.py                  # Main training script
-│   └── evaluate.py               # Evaluation script
+│   ├── train_from_json.py        # Training from JSON dataset
+│   ├── inference.py              # Translation inference
+│   ├── chat.py                   # General chat interface
+│   └── eval_checkpoints.py       # Checkpoint evaluation
 │
 ├── pyproject.toml                # Package configuration
 ├── requirements.txt              # Dependencies
